@@ -1,34 +1,75 @@
-FetchIt 2.0 is a desktop download manager built to ease the process of downloading files or media online with fast speed and free of use (PRO MODE FOREVER).
+# FetchIt 2.0
 
-The dashboard opens on the mint layout from the design: greeting, the four stat cards, and the active-transfer list with the Ubuntu image, VS Code installer, project archive, movie, queued zip, and paused music collection. Those sample transfers move on their own so the speeds, progress bars, and speed chart stay live. Completed history starts with the 24 transfers from the design.
+A free, open-source desktop download manager designed to make downloading files and media from direct HTTP/HTTPS links simple. FetchIt includes a live dashboard, multi-connection downloads where supported by the server, and controls for managing active and queued transfers.
 
-Real downloads work from the green plus in the search bar, or with Ctrl+N:
+> **PRO MODE FOREVER:** FetchIt is free to use. No paid upgrade is required.
 
-Paste one or more http or https links.
-FetchIt saves into your Downloads folder, using up to 16 connections when the server allows it.
-Pause, resume, and the queue respect the limit of 4 active transfers.
-A row opens the detail view: progress, speed chart, segments, connections, and file settings.
-The bell, clipboard watch, speed limit, and folder picker are in Settings.
-Run it again later with npm run dev from the project folder.  
+## Features
 
-Building the installer yourself
-You only need Node.js, which is already on your machine.
+- **Add downloads quickly:** Paste one or more HTTP or HTTPS links using the green **+** button or press `Ctrl+N`.
+- **Download faster:** FetchIt can use up to 16 connections per download when the server supports it.
+- **Manage transfers:** Pause, resume, and queue downloads. Up to four transfers can be active at once.
+- **Inspect a download:** Open a transfer to view its progress, speed chart, segments, connections, and file settings.
+- **Choose where files go:** By default, downloads are saved to your Downloads folder. Use the folder picker in Settings to change the destination.
+- **Configure your experience:** Settings also include notifications, clipboard monitoring, and speed limits.
+- **Track activity:** The dashboard shows transfer statistics, active downloads, and completed-download history.
 
-Close FetchIt if it's running.
-Open PowerShell in the project folder:
+The dashboard includes example transfers for previewing the interface. These are sample data, not actual downloads. Real downloads begin when you add a link.
 
-cd "fetchit"
-Install dependencies. This is only needed the first time, or after copying the project to another PC:
+## Requirements
 
+- Node.js
+- Windows to build the provided Windows installer
+
+## Run FetchIt from source
+
+From the project folder, install dependencies and start the development app:
+
+```bash
 npm install
-Build:
+npm run dev
+```
 
+## Build the Windows installer
+
+1. Close FetchIt if it is running.
+2. Open PowerShell in the project folder.
+3. Install dependencies if you haven't already:
+
+   ```powershell
+   npm install
+   ```
+
+4. Build the installer:
+
+   ```powershell
+   npm run dist
+   ```
+
+The build regenerates the icons, builds the interface, and packages the app. The first build may take about five minutes while packaging tools are downloaded; later builds are usually faster.
+
+When the build finishes, find the installer at:
+
+```text
+release\FetchIt-Setup-2.0.0.exe
+```
+
+Share the `FetchIt-Setup-2.0.0.exe` installer. It lets users choose an installation folder and creates desktop and Start-menu shortcuts. The `win-unpacked` folder contains an unpackaged app for testing; the `.blockmap` file is used for auto-updates. These are not needed to distribute the installer.
+
+## Windows SmartScreen
+
+Because the installer is not signed with a code-signing certificate, Windows SmartScreen may display a warning. Users may see **More info** and **Run anyway** as options. Signing the installer with a certificate can help prevent this warning.
+
+## Release a new version
+
+Before building a release, update the `version` field in `package.json` (for example, change it to `2.0.1`), then run:
+
+```bash
 npm run dist
-This regenerates the icons, builds the interface, and packages everything. The first run takes about 5 minutes because it downloads the packaging tools. Later runs are faster.
-Collect the installer from release\FetchIt-Setup-2.0.0.exe. That one file is all you share. The installer lets the user choose the install folder and creates the desktop and Start-menu shortcuts.
-Other files in release\ aren't needed: win-unpacked\ is the app without an installer, which is handy for quick tests, and the .blockmap file is only used for auto-updates.
+```
 
-Good to know:
+The installer filename will use the version set in `package.json`.
 
-Windows SmartScreen will show a warning on other PCs, because the installer isn't signed with a code-signing certificate. Users click "More info", then "Run anyway". Removing the warning requires buying a certificate.
-New versions: change "version" in package.json (for example to 2.0.1) before running npm run dist. The installer name follows the version.
+## Contributing
+
+FetchIt is open source, and contributions are welcome. Fork the repository, make your changes on a branch, and open a pull request with a clear description of what you changed and how you tested it. Please check the repository’s issues and contribution guidance before starting larger changes.
