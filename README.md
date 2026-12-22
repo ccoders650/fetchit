@@ -1,4 +1,4 @@
-FetchIt 2.0 is a desktop download manager built to match the screenshot, and the app window is open on your machine.
+FetchIt 2.0 is a desktop download manager built to ease the process of downloading files or media online with fast speed and free of use (PRO MODE FOREVER).
 
 The dashboard opens on the mint layout from the design: greeting, the four stat cards, and the active-transfer list with the Ubuntu image, VS Code installer, project archive, movie, queued zip, and paused music collection. Those sample transfers move on their own so the speeds, progress bars, and speed chart stay live. Completed history starts with the 24 transfers from the design.
 
